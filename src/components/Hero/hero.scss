@@ -1,0 +1,113 @@
+@use "../../styles/mixins" as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(30rem, 82vh, 52rem);
+  padding: calc(var(--header-h) + 2rem) var(--gutter) clamp(3rem, 8vh, 6rem);
+  overflow: hidden;
+
+  // Vinheta: escurece base e lateral para legibilidade do texto.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, var(--bg) 2%, rgb(11 13 18 / 0.55) 35%, transparent 65%),
+      linear-gradient(to right, rgb(11 13 18 / 0.9) 0%, rgb(11 13 18 / 0.35) 55%, transparent 80%);
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    animation: hero-in 1.2s var(--ease) both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__content {
+    max-width: min(40rem, 100%);
+  }
+
+  &__eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  &__tag {
+    padding: 0.2rem 0.55rem;
+    margin-right: 0.35rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    letter-spacing: 0.08em;
+  }
+
+  &__star {
+    color: var(--accent);
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.3rem, 1.4rem + 4.5vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+  }
+
+  &__overview {
+    max-width: 34rem;
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+    line-height: 1.55;
+    color: rgb(236 232 223 / 0.85);
+    @include clamp-lines(4);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+  }
+
+  &--loading {
+    background:
+      radial-gradient(60% 50% at 70% 30%, var(--surface-2), transparent),
+      var(--surface);
+
+    &::after { background: linear-gradient(to top, var(--bg), transparent 60%); }
+  }
+
+  &--empty {
+    min-height: clamp(24rem, 60vh, 36rem);
+    background: radial-gradient(50% 60% at 80% 20%, rgb(243 178 60 / 0.12), transparent), var(--bg);
+    &::after { display: none; }
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}

@@ -1,0 +1,173 @@
+@use "../../styles/mixins" as *;
+
+.carousel {
+  position: relative;
+  padding-block: clamp(0.75rem, 2vw, 1.5rem);
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-inline: var(--gutter);
+    margin-bottom: 0.75rem;
+  }
+
+  &__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.6rem);
+    letter-spacing: -0.01em;
+    color: var(--text);
+
+    &::after {
+      content: "";
+      display: inline-block;
+      width: 0.4em;
+      height: 0.4em;
+      margin-left: 0.35em;
+      border-radius: 50%;
+      background: var(--accent);
+      vertical-align: 0.1em;
+    }
+  }
+
+  &__hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:focus-within &__hint {
+    opacity: 1;
+  }
+
+  &__viewport {
+    position: relative;
+  }
+
+  &__track {
+    --cols: 72%;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--cols);
+    gap: clamp(0.5rem, 1vw, 0.9rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding: 0.5rem var(--gutter) 1rem;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-3) transparent;
+
+    @media (min-width: 500px) { --cols: 44%; }
+    @media (min-width: 800px) { --cols: 29%; }
+    @media (min-width: 1200px) { --cols: 19.5%; }
+    @media (min-width: 1800px) { --cols: 15.8%; }
+  }
+
+  &__item {
+    scroll-snap-align: start;
+  }
+
+  &__nav {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: calc(var(--gutter) - 0.25rem);
+    min-width: 2.5rem;
+    border: 0;
+    color: var(--text);
+    font-size: 1.6rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+
+    &--prev {
+      left: 0;
+      background: linear-gradient(to right, var(--bg) 20%, transparent);
+    }
+    &--next {
+      right: 0;
+      background: linear-gradient(to left, var(--bg) 20%, transparent);
+    }
+
+    &:hover svg { color: var(--accent); }
+    &:focus-visible { opacity: 1; }
+    &:disabled { opacity: 0 !important; pointer-events: none; }
+
+    @media (hover: none) { display: none; }
+  }
+
+  &__viewport:hover &__nav { opacity: 1; }
+}
+
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s var(--ease), filter 0.25s;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 2rem 0.75rem 0.6rem;
+    background: linear-gradient(to top, rgb(8 9 13 / 0.95), transparent);
+  }
+
+  &__name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    @include clamp-lines(1);
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+
+    svg { color: var(--accent); }
+  }
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 2px var(--accent), 0 14px 30px -12px rgb(0 0 0 / 0.8);
+
+    .card__img { transform: scale(1.04); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &__img { transition: none; }
+    &:hover, &:focus-visible {
+      transform: none;
+      .card__img { transform: none; }
+    }
+  }
+}
